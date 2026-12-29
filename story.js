@@ -1927,7 +1927,7 @@ window.STORY_DATA = {
     },
     "countdown": {
       "title": "最後十秒",
-      "scene": "🎇",
+      "scene": "🌠",
       "ignoreZero": true,
       "text": [
         {
@@ -2217,7 +2217,7 @@ window.STORY_DATA = {
     },
     "end_two": {
       "title": "煙火還是很美",
-      "scene": "🎇",
+      "scene": "🌠",
       "ending": "two",
       "text": [
         "「3、2、1，新年快樂！」",
