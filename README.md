@@ -6,6 +6,8 @@
 
 `純 HTML / JS` ・ `免後端 / 免 API Key` ・ `10 種結局` ・ `11 個成就` ・ `116 BPM City Pop BGM`
 
+### [▶️ 線上體驗：立即開始遊玩](https://dorasql.github.io/RPG-newyear180/)
+
 </div>
 
 一款純前端的跨年夜文字冒險 RPG。不用後端、不用 API Key、免安裝，手機和電腦打開瀏覽器就能玩。
@@ -46,7 +48,9 @@
 ## 🕹️ 開始遊玩
 
 ### 線上版（GitHub Pages）
-在專案的 **Settings → Pages** 中選擇 `main` 分支（`/ (root)`）啟用後，即可直接透過 GitHub Pages 網址在手機或電腦遊玩。
+手機或電腦直接打開就能玩：<https://dorasql.github.io/RPG-newyear180/>
+
+> 想架設自己的版本：Fork 此專案後，在 **Settings → Pages** 選擇 `main` 分支（`/ (root)`）啟用即可。
 
 ### 本機離線遊玩
 下載此專案後，直接雙擊資料夾內的 `index.html` 用瀏覽器開啟即可，不需要架設伺服器。
