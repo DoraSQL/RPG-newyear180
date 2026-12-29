@@ -1,0 +1,10 @@
+# 交接文件與個人隱私／金鑰檔案，禁止上傳至 GitHub
+HANDOVER.md
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*token*
+.DS_Store
+Thumbs.db
