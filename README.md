@@ -81,8 +81,8 @@ node tools/sync-story.js
 > **為什麼需要 `story.js`？**  
 > 瀏覽器出於安全限制，直接雙擊開啟本機 `index.html` 時無法用 `fetch` 讀取同目錄的 `story.json`，因此離線模式會改讀 `story.js`；部署到 GitHub Pages 後則會直接讀取 `story.json`。
 
-<details>
-<summary>展開查看 <code>story.json</code> 劇本欄位速查</summary>
+<details open>
+<summary><code>story.json</code> 劇本欄位速查</summary>
 
 ### 節點結構
 
