@@ -43,7 +43,7 @@ h1{font-size:clamp(24px,6.5vw,30px);font-weight:900;margin:0 0 4px;line-height:1
 .extra.clock{background:var(--k);color:var(--y);font-size:15px;letter-spacing:.5px}
 .extra.warn{background:var(--r);color:#fff;animation:bw .9s steps(1) infinite}
 @keyframes bw{50%{background:var(--k);color:#fff}}
-.extra.flash-up,.stat.flash-up{background:#d4f4e2}.extra.flash-down,.stat.flash-down{background:#fbd8d5}
+.extra.flash-up:not(.warn),.stat.flash-up{animation:fUp .9s ease-out}.extra.flash-down:not(.warn),.stat.flash-down{animation:fDown .9s ease-out}@keyframes fUp{0%,55%{background:#d4f4e2;color:var(--k)}}@keyframes fDown{0%,55%{background:#fbd8d5;color:var(--k)}}
 .status-actions{display:flex;gap:6px;flex-shrink:0}
 .stat-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px 14px}
 .stat{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;font-size:13px;padding:2px 3px}
