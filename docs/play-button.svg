@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="56" viewBox="0 0 236 56" role="img" aria-label="線上遊玩">
+  <rect x="5" y="5" width="230" height="50" fill="#161616"/>
+  <rect x="1" y="1" width="230" height="50" fill="#d63224" stroke="#161616" stroke-width="2"/>
+  <rect x="1" y="1" width="52" height="50" fill="#161616"/>
+  <path d="M20 16v20l17-10z" fill="#ffd226"/>
+  <text x="142" y="33" text-anchor="middle" fill="#fff" font-size="20" font-weight="700" letter-spacing="3" font-family="'PingFang TC','Noto Sans TC','Noto Sans CJK TC','Microsoft JhengHei',sans-serif">線上遊玩</text>
+</svg>

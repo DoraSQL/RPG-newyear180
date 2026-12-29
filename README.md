@@ -6,7 +6,9 @@
 
 `純 HTML / JS` ・ `免後端 / 免 API Key` ・ `10 種結局` ・ `11 個成就` ・ `116 BPM City Pop BGM`
 
-### [▶️ 線上體驗：立即開始遊玩](https://dorasql.github.io/RPG-newyear180/)
+<br>
+
+<a href="https://dorasql.github.io/RPG-newyear180/"><img src="docs/play-button.svg" width="236" alt="線上遊玩"></a>
 
 </div>
 
@@ -65,7 +67,7 @@
 | `story.js` | 由 `story.json` 自動同步產生的備份檔，供本機直接雙擊 `index.html` 時讀取 |
 | `bgm.mp3` | 116 BPM City Pop 循環背景音樂 |
 | `tools/sync-story.js` | 劇本檢查與同步腳本，負責檢查節點斷鏈、模擬結局可達性並更新 `story.js` |
-| `docs/screenshots/` | README 使用的遊戲畫面截圖 |
+| `docs/` | README 使用的遊玩按鈕與遊戲畫面截圖 |
 
 ## 🛠️ 自行改寫劇本
 
