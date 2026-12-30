@@ -621,7 +621,10 @@
   let sceneNotes = false;
   function toast(text, kind) {
     if (sceneNotes) {
-      $('#scene-notes').appendChild(el('div', 'toast ' + (kind || ''), text));
+      // 每一項各自包起來，窄螢幕換行時不會把圖示和名字拆開
+      const note = el('div', 'toast ' + (kind || ''));
+      String(text).split('　').forEach((part) => note.appendChild(el('span', 'note-part', part)));
+      $('#scene-notes').appendChild(note);
       return;
     }
     // 其他時候（用道具、點到鎖住的選項）：浮在最上面的狀態欄，不蓋住標題和劇情
@@ -1018,6 +1021,31 @@
     }
   }
 
+  // 字體大小：標準／大／特大，記在設定裡，由 index.html 的 --z 控制放大倍率
+  const FONT_LABEL = { normal: '標準', large: '大', xlarge: '特大' };
+  function applyFont() {
+    if (!Object.keys(FONT_LABEL).includes(settings.font)) settings.font = 'normal';
+    document.body.dataset.font = settings.font;
+  }
+  function renderFont() {
+    const box = $('#font-options');
+    if (!box) return;
+    box.innerHTML = '';
+    for (const key of Object.keys(FONT_LABEL)) {
+      const b = el('button', 'seg' + (settings.font === key ? ' on' : ''), FONT_LABEL[key]);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', settings.font === key);
+      b.addEventListener('click', () => {
+        settings.font = key;
+        store.set(keys.settings, settings);
+        applyFont();
+        renderFont();
+        box.querySelector('.on').focus();
+      });
+      box.appendChild(b);
+    }
+  }
+
   let confirmAction = null;
   function askConfirm(text, action) {
     $('#confirm-text').textContent = text;
@@ -1037,6 +1065,7 @@
     $('#btn-bag').addEventListener('click', () => { renderBag(); openModal('modal-bag'); });
     $('#btn-menu').addEventListener('click', () => {
       renderSpeed();
+      renderFont();
       const c = collection();
       $('#menu-collection').textContent = c.got + ' / ' + c.total;
       openModal('modal-menu');
@@ -1102,6 +1131,7 @@
     const id = story.meta.id || 'text-rpg';
     keys = { save: id + ':save', endings: id + ':endings', settings: id + ':settings', achievements: id + ':achievements' };
     settings = Object.assign({ speed: 'normal' }, store.get(keys.settings, {}));
+    applyFont();
     applyTheme();
     bindUI();
     const hot = root.claude && root.claude.hot;

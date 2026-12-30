@@ -114,6 +114,29 @@ body.modal-open{overflow:hidden}.sr-only{position:absolute;width:1px;height:1px;
 @media(min-width:720px){#game-screen.active{padding-top:18px}.status-bar{margin:0 0 20px;border:var(--b);box-shadow:var(--s);top:12px}.story{padding:28px 30px 20px}.story-text p{font-size:17.5px}}
 @media(max-width:440px){.extra{font-size:13px;padding:3px 7px}.extra.clock{font-size:13.5px}.icon-btn{padding:5px 7px}.stat-bars{grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px 10px}.stat{gap:5px}.stat-name,.icon-btn .label{display:none}.stat-num{min-width:0;font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ── 字體大小切換（選單可調，--z 是放大倍率）與手機版手指大小 ── */
+body{--z:1;--t:17.5px;--ct:16.5px;--sm:14px;--tg:13px}body[data-font=large]{--z:1.14}body[data-font=xlarge]{--z:1.28}
+html,body{overflow-x:clip;touch-action:manipulation}.story-text p,.choice-text,.bag-desc,.gallery-desc,.ending-desc{overflow-wrap:anywhere}
+.story-text p{font-size:calc(var(--t)*var(--z))}.choice-text{font-size:calc(var(--ct)*var(--z))}.choice-text>*{min-width:0}
+.tag{font-size:calc(var(--tg)*var(--z))}.check-banner,.ending-hint,.ending-desc,.ending-collection,.bag-desc,.bag-effect,.bag-message,.menu-note,.gallery-desc,.scene-notes .toast{font-size:calc(var(--sm)*var(--z))}
+.badge{pointer-events:none}.bgm-mini,.pass-strip{white-space:nowrap}.scene-notes .toast{word-break:keep-all}.note-part{display:inline-block}.note-part:not(:last-child){margin-right:.9em}.choice.locked{opacity:.7}.gallery-card.locked,.achievement.locked{opacity:.65}.seg-group.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:719px),(pointer:coarse){
+body{--t:19px;--ct:17.5px;--sm:16px;--tg:14px}
+.story{padding:20px 16px 16px}.story-text p{line-height:1.8;margin-bottom:16px}.scene-head h2{font-size:22px}.scene-icon{width:48px;height:48px;font-size:26px}
+.skip-hint{font-size:14px}.autosave{font-size:13px}
+.choices{gap:12px}.choice{min-height:60px;padding:15px 14px}.choice-num{width:26px;height:26px;font-size:15px}.choice-meta{padding-left:36px}.tag{padding:3px 8px}
+.status-top{gap:8px 6px}.status-actions{gap:6px;margin-left:auto}.icon-btn{min-width:48px;min-height:48px;padding:0;justify-content:center;font-size:20px}.icon-btn .label{display:none}
+.badge{top:-7px;right:-5px;min-width:22px;height:22px;font-size:13px}
+.extra{font-size:15px;padding:5px 7px}.extra.clock{font-size:16px}.stat{font-size:16px}.stat-num{font-size:14px}.stat-track{height:12px}
+.title-intro{font-size:17px}.title-sub{font-size:16px}.title-collection{font-size:14px}.title-buttons small{font-size:14px}
+.btn{min-height:52px;font-size:17px}.btn.small{min-height:48px;font-size:16px;padding:6px 16px}.bgm-mini{min-height:44px;min-width:48px;padding:4px 12px;font-size:14px}.pass-strip{padding:7px 14px}
+.seg{min-height:48px;font-size:16px}.menu-label{font-size:16px}.modal-head h3{font-size:20px}.bag-name{font-size:17px}
+.ending-new,.ending-type,.gallery-type{font-size:14px}.gallery-title{font-size:16px}.gallery-rate{font-size:15px}.toast{font-size:15px}
+}
+@media(max-width:411px){.status-top{flex-wrap:nowrap}.money{flex-direction:column;align-items:stretch;gap:4px}.extra,.extra.clock{font-size:14.5px;line-height:18px;padding:2px 8px}.pass-badge{display:none}}
+@media(max-width:440px){.stat-bars{grid-template-columns:repeat(3,1fr);gap:8px}}
+@media(max-height:480px){.status-bar{position:static}}
+@media(hover:none){.choice:not(.locked):hover,.btn:not(.primary):hover{background:var(--c)}.btn.ghost:hover{background:transparent}.icon-btn:not(.on):hover{background:var(--c)}.choice:not(.locked):active,.btn:not(.primary):active,.icon-btn:active{background:var(--y)}#btn-continue[hidden]+#btn-new:hover,.btn.primary:hover{background:var(--r)}}
 </style>
 </head>
 <body>
@@ -201,6 +224,7 @@ body.modal-open{overflow:hidden}.sr-only{position:absolute;width:1px;height:1px;
     <div class="modal-head"><h3 id="menu-heading">☰ 選單</h3><button class="icon-btn" type="button" data-close="modal-menu" aria-label="關閉">✕</button></div>
     <p class="menu-note">進度會在每次選擇後自動存檔，關掉網頁再回來也能繼續。</p>
     <div class="menu-section"><div class="menu-label">打字速度</div><div id="speed-options" class="seg-group"></div></div>
+    <div class="menu-section"><div class="menu-label">字體大小</div><div id="font-options" class="seg-group three"></div></div>
     <button id="menu-gallery" class="btn" type="button">📖 結局圖鑑（<span id="menu-collection"></span>）</button>
     <button id="menu-restart" class="btn" type="button">🔄 重新開始</button>
     <button id="menu-title" class="btn ghost" type="button">回到標題畫面</button>
