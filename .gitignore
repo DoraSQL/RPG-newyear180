@@ -1,5 +1,8 @@
 # 交接文件與個人隱私／金鑰檔案，禁止上傳至 GitHub
 HANDOVER.md
+CLAUDE_HANDOVER.md
+icon-preview-5versions.html
+*-handover.zip
 .env
 .env.*
 *.key
