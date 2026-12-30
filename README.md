@@ -131,3 +131,8 @@ node tools/sync-story.js
 - **`achievements`**：支援單輪條件與跨輪次 `endingsUnlocked` 條件；加上 `"hidden": true` 可設為隱藏成就。
 
 </details>
+
+
+😺 如果覺得這個專案還不錯，歡迎幫我點一顆 ⭐ Star！  
+😺 If you find this project helpful, feel free to leave a ⭐ Star!
+
