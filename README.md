@@ -1,5 +1,7 @@
 <div align="center">
 
+**繁體中文** ｜ [English](README.en.md)
+
 # 🌠 跨年倒數 180 分鐘｜BACKSTAGE PASS 🎫
 
 **`21:00 ──► 24:00`　跨年夜後台搶救・純前端文字冒險 RPG**
